@@ -9,6 +9,10 @@ struct Carta {
     float area;                 // Área em km²
     float pib;                  // PIB
     int pontosTuristicos;       // Número de pontos turísticos
+
+    // Novos campos nível aventureiro
+    float densidadePopulacional; // População / Área
+    float pibPerCapita;          // PIB / População
 };
 
 int main() {
@@ -36,6 +40,10 @@ int main() {
     printf("Número de Pontos Turísticos: ");
     scanf("%d", &carta1.pontosTuristicos);
 
+    // Cálculos do desafio nível aventureiro.
+    carta1.densidadePopulacional = carta1.populacao / carta1.area;
+    carta1.pibPerCapita = carta1.pib / carta1.populacao;
+
     printf("\n===== Cadastro da Carta 2 =====\n");
     printf("Estado (A-H): ");
     scanf(" %c", &carta2.estado);
@@ -58,6 +66,10 @@ int main() {
     printf("Número de Pontos Turísticos: ");
     scanf("%d", &carta2.pontosTuristicos);
 
+    // Cálculos nível aventureiro.
+    carta2.densidadePopulacional = carta2.populacao / carta2.area;
+    carta2.pibPerCapita = carta2.pib / carta2.populacao;
+
     // Exibição das cartas
     printf("\n\n===== Carta 1 =====\n");
     printf("Estado: %c\n", carta1.estado);
@@ -67,6 +79,8 @@ int main() {
     printf("Área: %.2f km²\n", carta1.area);
     printf("PIB: %.2f\n", carta1.pib);
     printf("Pontos Turísticos: %d\n", carta1.pontosTuristicos);
+    printf("Densidade Populacional: %.2f hab/km²\n", carta1.densidadePopulacional);
+    printf("PIB per Capita: %.2f\n", carta1.pibPerCapita);
 
     printf("\n===== Carta 2 =====\n");
     printf("Estado: %c\n", carta2.estado);
@@ -76,6 +90,8 @@ int main() {
     printf("Área: %.2f km²\n", carta2.area);
     printf("PIB: %.2f\n", carta2.pib);
     printf("Pontos Turísticos: %d\n", carta2.pontosTuristicos);
-
+    printf("Densidade Populacional: %.2f hab/km²\n", carta2.densidadePopulacional);
+    printf("PIB per Capita: %.2f\n", carta2.pibPerCapita);
+    
     return 0;
 }
