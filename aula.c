@@ -13,6 +13,9 @@ struct Carta {
     // Novos campos nível aventureiro
     float densidadePopulacional; // População / Área
     float pibPerCapita;          // PIB / População
+
+    //para o nível mestre.
+    float superPoder;              // Soma dos atributos numéricos + inverso da densidade
 };
 
 int main() {
@@ -44,6 +47,13 @@ int main() {
     carta1.densidadePopulacional = carta1.populacao / carta1.area;
     carta1.pibPerCapita = carta1.pib / carta1.populacao;
 
+    //nível mestre.
+    //Super Poder = População + Área + PIB + Pontos Turísticos + PIB per Capita + (1 / Densidade Populacional)
+    //quanto menor a densidade, maior o poder, por isso usamos 1/densidade
+    carta1.superPoder = (float)carta1.populacao + carta1.area + carta1.pib +
+        carta1.pontosTuristicos + carta1.pibPerCapita +
+        (1.0f / carta1.densidadePopulacional);  //quanto maior a desidade menor será o valor divido por 1
+
     printf("\n===== Cadastro da Carta 2 =====\n");
     printf("Estado (A-H): ");
     scanf(" %c", &carta2.estado);
@@ -70,28 +80,42 @@ int main() {
     carta2.densidadePopulacional = carta2.populacao / carta2.area;
     carta2.pibPerCapita = carta2.pib / carta2.populacao;
 
-    // Exibição das cartas
-    printf("\n\n===== Carta 1 =====\n");
-    printf("Estado: %c\n", carta1.estado);
-    printf("Código: %s\n", carta1.codigo);
-    printf("Cidade: %s\n", carta1.nomeCidade);
-    printf("População: %d\n", carta1.populacao);
-    printf("Área: %.2f km²\n", carta1.area);
-    printf("PIB: %.2f\n", carta1.pib);
-    printf("Pontos Turísticos: %d\n", carta1.pontosTuristicos);
-    printf("Densidade Populacional: %.2f hab/km²\n", carta1.densidadePopulacional);
-    printf("PIB per Capita: %.2f\n", carta1.pibPerCapita);
+    //nível mestre.
+    carta2.superPoder = (float)carta2.populacao + carta2.area + carta2.pib +
+        carta2.pontosTuristicos + carta2.pibPerCapita +
+        (1.0f / carta2.densidadePopulacional); //quanto maior a desidade menor será o valor divido por 1.
 
-    printf("\n===== Carta 2 =====\n");
-    printf("Estado: %c\n", carta2.estado);
-    printf("Código: %s\n", carta2.codigo);
-    printf("Cidade: %s\n", carta2.nomeCidade);
-    printf("População: %d\n", carta2.populacao);
-    printf("Área: %.2f km²\n", carta2.area);
-    printf("PIB: %.2f\n", carta2.pib);
-    printf("Pontos Turísticos: %d\n", carta2.pontosTuristicos);
-    printf("Densidade Populacional: %.2f hab/km²\n", carta2.densidadePopulacional);
-    printf("PIB per Capita: %.2f\n", carta2.pibPerCapita);
+    // ===== Comparações =====
+    printf("\n\n===== Comparação de Cartas =====\n");
+
+    printf("População: Carta %d venceu (%d)\n",
+        (carta1.populacao > carta2.populacao) ? 1 : 2,
+        (carta1.populacao > carta2.populacao) ? 1 : 0);
+
+    printf("Área: Carta %d venceu (%d)\n",
+        (carta1.area > carta2.area) ? 1 : 2,
+        (carta1.area > carta2.area) ? 1 : 0);
+
+    printf("PIB: Carta %d venceu (%d)\n",
+        (carta1.pib > carta2.pib) ? 1 : 2,
+        (carta1.pib > carta2.pib) ? 1 : 0);
+
+    printf("Pontos Turísticos: Carta %d venceu (%d)\n",
+        (carta1.pontosTuristicos > carta2.pontosTuristicos) ? 1 : 2,
+        (carta1.pontosTuristicos > carta2.pontosTuristicos) ? 1 : 0);
+
+    // Menor densidade vence
+    printf("Densidade Populacional: Carta %d venceu (%d)\n",
+        (carta1.densidadePopulacional < carta2.densidadePopulacional) ? 1 : 2,
+        (carta1.densidadePopulacional < carta2.densidadePopulacional) ? 1 : 0);
+
+    printf("PIB per Capita: Carta %d venceu (%d)\n",
+        (carta1.pibPerCapita > carta2.pibPerCapita) ? 1 : 2,
+        (carta1.pibPerCapita > carta2.pibPerCapita) ? 1 : 0);
+
+    printf("Super Poder: Carta %d venceu (%d)\n",
+        (carta1.superPoder > carta2.superPoder) ? 1 : 2,
+        (carta1.superPoder > carta2.superPoder) ? 1 : 0);
     
     return 0;
 }
