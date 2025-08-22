@@ -18,9 +18,47 @@ struct Carta {
     float superPoder;              // Soma dos atributos numéricos + inverso da densidade
 };
 
+// Função auxiliar para imprimir menu de atributos.
+// Desafio nível Mestre - Desenvolvendo a Lógica do jogo.
+void mostrarMenu(int excluir) {
+    printf("\nEscolha um atributo para comparar:\n");
+    if (excluir != 1) printf("1 - População\n");
+    if (excluir != 2) printf("2 - Área\n");
+    if (excluir != 3) printf("3 - PIB\n");
+    if (excluir != 4) printf("4 - Pontos Turísticos\n");
+    if (excluir != 5) printf("5 - Densidade Populacional (menor vence)\n");
+    printf("Opção: ");
+};
+
+// Função para pegar o valor do atributo dinamicamente
+// Desafio nível Mestre - Desenvolvendo a Lógica do jogo.
+float getAtributo(struct Carta c, int opcao) {
+    switch (opcao) {
+        case 1: return (float)c.populacao;
+        case 2: return c.area;
+        case 3: return c.pib;
+        case 4: return (float)c.pontosTuristicos;
+        case 5: return c.densidadePopulacional;
+        default: return 0;
+    };
+};
+
+// Função para formatar o nome do atributo na exibição.
+// Desafio nível Mestre - Desenvolvendo a Lógica do jogo.
+const char* nomeAtributo(int opcao) {
+    switch (opcao) {
+        case 1: return "População";
+        case 2: return "Área";
+        case 3: return "PIB";
+        case 4: return "Pontos Turísticos";
+        case 5: return "Densidade Populacional";
+        default: return "";
+    };
+};
+
 int main() {
     struct Carta carta1, carta2; //instancia as cartas.
-    int opcao; //opção escolhida pelo jogador.
+    int a1, a2; //opção escolhida pelo jogador.
 
     printf("===== Cadastro da Carta 1 =====\n");
     printf("Estado (A-H): ");
@@ -86,79 +124,51 @@ int main() {
         carta2.pontosTuristicos + carta2.pibPerCapita +
         (1.0f / carta2.densidadePopulacional); //quanto maior a desidade menor será o valor divido por 1.
 
-    // ===== Menu Interativo =====
-    //incluído para o desafio nível aventureiro de Desenvolvendo a Lógica do Jogo.
-    do {
-        printf("\n===== MENU DE COMPARAÇÃO =====\n");
-        printf("1 - População\n");
-        printf("2 - Área\n");
-        printf("3 - PIB\n");
-        printf("4 - Pontos Turísticos\n");
-        printf("5 - Densidade Populacional\n");
-        printf("0 - Sair\n");
-        printf("Escolha uma opção: ");
-        scanf("%d", &opcao);
+    // === MENU DINÂMICO PARA ESCOLHA DE 2 ATRIBUTOS ===
+    // Nível Mestre Desenvolvendo a Lógica do jogo.
+    mostrarMenu(0); scanf("%d", &a1);
 
-        switch(opcao) {
-            case 1: // População
-                if (carta1.populacao > carta2.populacao) {
-                    printf("População: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
-                } else if (carta2.populacao > carta1.populacao) {
-                    printf("População: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
-                } else {
-                    printf("População: Empate!\n");
-                }
-                break;
+    mostrarMenu(a1); scanf("%d", &a2);
 
-            case 2: // Área
-                if (carta1.area > carta2.area) {
-                    printf("Área: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
-                } else if (carta2.area > carta1.area) {
-                    printf("Área: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
-                } else {
-                    printf("Área: Empate!\n");
-                }
-                break;
+    // === COMPARAÇÃO ===
+    float v1a1 = getAtributo(carta1, a1);
+    float v2a1 = getAtributo(carta2, a1);
+    float v1a2 = getAtributo(carta1, a2);
+    float v2a2 = getAtributo(carta2, a2);
 
-            case 3: // PIB
-                if (carta1.pib > carta2.pib) {
-                    printf("PIB: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
-                } else if (carta2.pib > carta1.pib) {
-                    printf("PIB: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
-                } else {
-                    printf("PIB: Empate!\n");
-                }
-                break;
+    // Regras: menor densidade vence; demais, maior vence
+    //5 é o atributo densidade.
+    int r1 = (a1 == 5) ? (v1a1 < v2a1) : (v1a1 > v2a1);
+    int r2 = (a2 == 5) ? (v1a2 < v2a2) : (v1a2 > v2a2);
+    
+    float soma1 = v1a1 + v1a2;
+    float soma2 = v2a1 + v2a2;
 
-            case 4: // Pontos turísticos
-                if (carta1.pontosTuristicos > carta2.pontosTuristicos) {
-                    printf("Pontos Turísticos: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
-                } else if (carta2.pontosTuristicos > carta1.pontosTuristicos) {
-                    printf("Pontos Turísticos: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
-                } else {
-                    printf("Pontos Turísticos: Empate!\n");
-                }
-                break;
+    // === RESULTADOS ===
+    printf("\n===== Resultado da Comparação =====\n");
+    printf("Cidade 1: %s | Cidade 2: %s\n", carta1.nomeCidade, carta2.nomeCidade);
 
-            case 5: // Densidade (menor vence)
-                if (carta1.densidadePopulacional < carta2.densidadePopulacional) {
-                    printf("Densidade Populacional: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
-                } else if (carta2.densidadePopulacional < carta1.densidadePopulacional) {
-                    printf("Densidade Populacional: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
-                } else {
-                    printf("Densidade Populacional: Empate!\n");
-                }
-                break;
+    printf("%s -> %s: %.2f x %s: %.2f | Vencedor: %s\n",
+           nomeAtributo(a1),
+           carta1.nomeCidade, v1a1,
+           carta2.nomeCidade, v2a1,
+           r1 ? carta1.nomeCidade : carta2.nomeCidade);
 
-            case 0:
-                printf("Saindo do jogo...\n");
-                break;
+    printf("%s -> %s: %.2f x %s: %.2f | Vencedor: %s\n",
+           nomeAtributo(a2),
+           carta1.nomeCidade, v1a2,
+           carta2.nomeCidade, v2a2,
+           r2 ? carta1.nomeCidade : carta2.nomeCidade);
 
-            default:
-                printf("Opção inválida, tente novamente.\n");
-        }
+    printf("\nSoma dos dois atributos:\n");
+    printf("%s: %.2f | %s: %.2f\n", carta1.nomeCidade, soma1, carta2.nomeCidade, soma2);
 
-    } while (opcao != 0);
+    if (soma1 > soma2)
+        printf("Vencedor final: %s\n", carta1.nomeCidade);
+    else if (soma2 > soma1)
+        printf("Vencedor final: %s\n", carta2.nomeCidade);
+    else
+        printf("Empate!\n");
 
     return 0;
 }
