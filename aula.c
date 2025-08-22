@@ -20,6 +20,7 @@ struct Carta {
 
 int main() {
     struct Carta carta1, carta2; //instancia as cartas.
+    int opcao; //opção escolhida pelo jogador.
 
     printf("===== Cadastro da Carta 1 =====\n");
     printf("Estado (A-H): ");
@@ -85,52 +86,79 @@ int main() {
         carta2.pontosTuristicos + carta2.pibPerCapita +
         (1.0f / carta2.densidadePopulacional); //quanto maior a desidade menor será o valor divido por 1.
 
-    // ===== Comparar um atributo escolhido - Logica do jogo nível novato. =====
-    printf("\n\n===== Comparação de Cartas com logica If =====\n");
-    if(carta1.populacao > carta2.populacao){
-        printf("A população da Carta %s é maior do que a população da %s", 
-            carta1.nomeCidade,
-            carta2.nomeCidade
-        );
-    } else {
-        printf("A população da Carta %s é maior do que a população da %s", 
-            carta2.nomeCidade,
-            carta1.nomeCidade
-        );
-    };
+    // ===== Menu Interativo =====
+    //incluído para o desafio nível aventureiro de Desenvolvendo a Lógica do Jogo.
+    do {
+        printf("\n===== MENU DE COMPARAÇÃO =====\n");
+        printf("1 - População\n");
+        printf("2 - Área\n");
+        printf("3 - PIB\n");
+        printf("4 - Pontos Turísticos\n");
+        printf("5 - Densidade Populacional\n");
+        printf("0 - Sair\n");
+        printf("Escolha uma opção: ");
+        scanf("%d", &opcao);
 
+        switch(opcao) {
+            case 1: // População
+                if (carta1.populacao > carta2.populacao) {
+                    printf("População: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
+                } else if (carta2.populacao > carta1.populacao) {
+                    printf("População: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
+                } else {
+                    printf("População: Empate!\n");
+                }
+                break;
 
-    // ===== Comparações da Aula Super Trunfo =====
-    printf("\n\n===== Comparação de Cartas =====\n");
+            case 2: // Área
+                if (carta1.area > carta2.area) {
+                    printf("Área: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
+                } else if (carta2.area > carta1.area) {
+                    printf("Área: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
+                } else {
+                    printf("Área: Empate!\n");
+                }
+                break;
 
-    printf("População: Carta %d venceu (%d)\n",
-        (carta1.populacao > carta2.populacao) ? 1 : 2,
-        (carta1.populacao > carta2.populacao) ? 1 : 0);
+            case 3: // PIB
+                if (carta1.pib > carta2.pib) {
+                    printf("PIB: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
+                } else if (carta2.pib > carta1.pib) {
+                    printf("PIB: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
+                } else {
+                    printf("PIB: Empate!\n");
+                }
+                break;
 
-    printf("Área: Carta %d venceu (%d)\n",
-        (carta1.area > carta2.area) ? 1 : 2,
-        (carta1.area > carta2.area) ? 1 : 0);
+            case 4: // Pontos turísticos
+                if (carta1.pontosTuristicos > carta2.pontosTuristicos) {
+                    printf("Pontos Turísticos: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
+                } else if (carta2.pontosTuristicos > carta1.pontosTuristicos) {
+                    printf("Pontos Turísticos: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
+                } else {
+                    printf("Pontos Turísticos: Empate!\n");
+                }
+                break;
 
-    printf("PIB: Carta %d venceu (%d)\n",
-        (carta1.pib > carta2.pib) ? 1 : 2,
-        (carta1.pib > carta2.pib) ? 1 : 0);
+            case 5: // Densidade (menor vence)
+                if (carta1.densidadePopulacional < carta2.densidadePopulacional) {
+                    printf("Densidade Populacional: Carta 1 (%s) venceu!\n", carta1.nomeCidade);
+                } else if (carta2.densidadePopulacional < carta1.densidadePopulacional) {
+                    printf("Densidade Populacional: Carta 2 (%s) venceu!\n", carta2.nomeCidade);
+                } else {
+                    printf("Densidade Populacional: Empate!\n");
+                }
+                break;
 
-    printf("Pontos Turísticos: Carta %d venceu (%d)\n",
-        (carta1.pontosTuristicos > carta2.pontosTuristicos) ? 1 : 2,
-        (carta1.pontosTuristicos > carta2.pontosTuristicos) ? 1 : 0);
+            case 0:
+                printf("Saindo do jogo...\n");
+                break;
 
-    // Menor densidade vence
-    printf("Densidade Populacional: Carta %d venceu (%d)\n",
-        (carta1.densidadePopulacional < carta2.densidadePopulacional) ? 1 : 2,
-        (carta1.densidadePopulacional < carta2.densidadePopulacional) ? 1 : 0);
+            default:
+                printf("Opção inválida, tente novamente.\n");
+        }
 
-    printf("PIB per Capita: Carta %d venceu (%d)\n",
-        (carta1.pibPerCapita > carta2.pibPerCapita) ? 1 : 2,
-        (carta1.pibPerCapita > carta2.pibPerCapita) ? 1 : 0);
+    } while (opcao != 0);
 
-    printf("Super Poder: Carta %d venceu (%d)\n",
-        (carta1.superPoder > carta2.superPoder) ? 1 : 2,
-        (carta1.superPoder > carta2.superPoder) ? 1 : 0);
-    
     return 0;
 }
