@@ -85,7 +85,22 @@ int main() {
         carta2.pontosTuristicos + carta2.pibPerCapita +
         (1.0f / carta2.densidadePopulacional); //quanto maior a desidade menor será o valor divido por 1.
 
-    // ===== Comparações =====
+    // ===== Comparar um atributo escolhido - Logica do jogo nível novato. =====
+    printf("\n\n===== Comparação de Cartas com logica If =====\n");
+    if(carta1.populacao > carta2.populacao){
+        printf("A população da Carta %s é maior do que a população da %s", 
+            carta1.nomeCidade,
+            carta2.nomeCidade
+        );
+    } else {
+        printf("A população da Carta %s é maior do que a população da %s", 
+            carta2.nomeCidade,
+            carta1.nomeCidade
+        );
+    };
+
+
+    // ===== Comparações da Aula Super Trunfo =====
     printf("\n\n===== Comparação de Cartas =====\n");
 
     printf("População: Carta %d venceu (%d)\n",
